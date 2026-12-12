@@ -5,3 +5,5 @@ idea
 
 articles/private/
 private/
+articles/*.md
+articles/**/*.md
