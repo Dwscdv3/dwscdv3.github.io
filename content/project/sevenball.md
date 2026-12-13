@@ -3,7 +3,7 @@
 《七色彩珠》是杨春林制作的 Windows 小游戏。它的玩法可以追溯到 Gamos 在 1992 年推出的《Color Lines》。Ivan Golubev 在 1998 年制作的 Windows 版名为 [Color Linez](https://www.mobygames.com/game/68104/color-linez/)。这次移植以《七色彩珠》V1.0 为参照。
 
 - 现代重制版　<a href="https://dwscdv3.com/play/sevenball/modern.html" external>标准版</a> · <a href="https://dwscdv3.com/play/sevenball/modern.min.html" external>最小化版</a>
-- 忠实复刻版　<a href="https://dwscdv3.com/play/sevenball/classic.html" external target="_blank" rel="noopener">标准版</a> · <a href="https://dwscdv3.com/play/sevenball/classic.min.html" external target="_blank" rel="noopener">最小化版</a>
+- 忠实复刻版　<a href="https://dwscdv3.com/play/sevenball/classic.html" external data-replace>标准版</a> · <a href="https://dwscdv3.com/play/sevenball/classic.min.html" external data-replace>最小化版</a>
 
 两个版本都是单文件网页，保存后可以离线游玩。最小化版采用无损压缩，需要浏览器支持 DecompressionStream。两版各自保存成绩，记录仅保留在当前浏览器和设备上。
 
@@ -19,7 +19,7 @@
 
 保留原来的木纹图块、跳动动画、计分台和前三名排行榜，重现经典 Windows 窗口和菜单的操作方式。初始五颗彩珠只会出现在左上方八行八列内。寻路沿用原程序的四种试走方式，有些需要绕远的路线会被判定为走不通。
 
-从主站打开忠实版时，游戏会在新标签页运行。关闭主窗口或选择“开始 → 退出”会关闭该标签页。若浏览器禁止自动关闭，游戏会保留当前对局并提示手动关页。
+关闭主窗口或选择“开始 → 退出”会直接请求关闭当前标签页。若浏览器禁止自动关闭，游戏会保留当前对局并提示手动关页。
 
 ## 现代重制版
 

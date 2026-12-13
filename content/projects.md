@@ -60,13 +60,13 @@
 <table class="project-list" aria-label="七色彩珠 网页版本对比">
   <tbody>
     <tr>
-      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/classic.html" external target="_blank" rel="noopener"><img src="images/projects/sevenball-classic.webp" width="774" height="644" alt="忠实复刻版，经典窗口、木纹棋盘和计分台"></a></th>
+      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/classic.html" external data-replace><img src="images/projects/sevenball-classic.webp" width="774" height="644" alt="忠实复刻版，经典窗口、木纹棋盘和计分台"></a></th>
       <td>
         <strong>忠实复刻版</strong>
         <p>保留原版木纹棋盘、彩珠跳动动画、计分台和经典 Windows 菜单。</p>
         <div class="actions">
-          <a class="play" href="https://dwscdv3.com/play/sevenball/classic.html" external target="_blank" rel="noopener" aria-label="开始游戏，忠实复刻版">开始游戏</a>
-          <a href="https://dwscdv3.com/play/sevenball/classic.min.html" external target="_blank" rel="noopener" aria-label="忠实复刻版，无损压缩">最小化版 · 263.6 KB</a>
+          <a class="play" href="https://dwscdv3.com/play/sevenball/classic.html" external data-replace aria-label="开始游戏，忠实复刻版">开始游戏</a>
+          <a href="https://dwscdv3.com/play/sevenball/classic.min.html" external data-replace aria-label="忠实复刻版，无损压缩">最小化版 · 263.6 KB</a>
         </div>
       </td>
     </tr>

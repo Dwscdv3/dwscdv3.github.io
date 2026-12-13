@@ -60,6 +60,15 @@ if (useHashbang) {
 document.addEventListener("DOMContentLoaded", getIndex);
 document.addEventListener("DOMContentLoaded", setLinkForPushStateSPA);
 
+// 标记为替换当前页的游戏入口不保留项目页。修饰键和中键仍交给浏览器。
+document.addEventListener("click", function (e) {
+    if (e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
+    var link = e.target.closest("a[external][data-replace]");
+    if (!link || link.origin !== location.origin || link.target || link.hasAttribute("download")) return;
+    e.preventDefault();
+    location.replace(link.href);
+});
+
 function route() {
     var path = getURLParts().path;
     var handled = false;
