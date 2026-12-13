@@ -50,6 +50,40 @@
 }
 </style>
 
+## 七色彩珠 · 网页重制版
+
+<div class="project-links">
+  <a href="#/project/sevenball">项目介绍</a>
+  <a href="https://github.com/Dwscdv3/sevenball-web" rel="noopener">GitHub ↗</a>
+</div>
+
+<table class="project-list" aria-label="七色彩珠 网页版本对比">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/classic.html" external><img src="images/projects/sevenball-classic.webp" width="774" height="644" alt="忠实复刻版，经典窗口、木纹棋盘和计分台"></a></th>
+      <td>
+        <strong>忠实复刻版</strong>
+        <p>保留原版木纹棋盘、彩珠跳动动画、计分台和经典 Windows 菜单。</p>
+        <div class="actions">
+          <a class="play" href="https://dwscdv3.com/play/sevenball/classic.html" external aria-label="开始游戏，忠实复刻版">开始游戏</a>
+          <a href="https://dwscdv3.com/play/sevenball/classic.min.html" external aria-label="忠实复刻版，无损压缩">最小化版 · 263.5 KB</a>
+        </div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/modern.html" external><img src="images/projects/sevenball-modern.webp" width="774" height="644" alt="现代重制版，七色彩珠、下一组预告和悔棋按钮"></a></th>
+      <td>
+        <strong>现代重制版</strong>
+        <p>点选或拖动彩珠，横竖斜五连消除。支持路径预览、悔棋和自动续局。</p>
+        <div class="actions">
+          <a class="play" href="https://dwscdv3.com/play/sevenball/modern.html" external aria-label="开始游戏，现代重制版">开始游戏</a>
+          <a href="https://dwscdv3.com/play/sevenball/modern.min.html" external aria-label="现代重制版，无损压缩">最小化版 · 56.1 KB</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ## 连连看3 · 网页重制版
 
 <div class="project-links">
