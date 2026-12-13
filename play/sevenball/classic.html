@@ -92,7 +92,7 @@ html.pan body { overflow: visible; }
   width: 16px; height: 14px; position: relative; margin: 0;
   color: black; outline: none;
 }
-.shell-window .title-bar-controls button.press, #shell-launch.task:active {
+.shell-window .title-bar-controls button.press, #shell-launch:active {
   box-shadow: var(--win-pressed);
 }
 .shell-window .title-bar-controls button:disabled { color: var(--win-shadow); }
@@ -168,19 +168,18 @@ html.moving, html.moving * { cursor: move !important; }
 }
 .win-alert .buttons { display: flex; justify-content: center; margin-top: 14px; }
 
-/* 浏览器没有任务栏。最小化时保留一个任务按钮，退出后保留桌面图标。 */
+/* 浏览器没有任务栏。最小化时保留一个任务按钮。 */
 #shell-launch {
   position: fixed; bottom: 4px; left: 4px; height: 24px; width: 154px;
   padding: 0 5px; text-align: left; white-space: nowrap;
 }
 #shell-launch img { width: 16px; height: 16px; margin-right: 4px; vertical-align: middle; }
-#shell-launch.shortcut {
-  left: 50%; bottom: 50%; transform: translate(-50%, 50%); width: auto;
-  height: auto; text-align: center; background: transparent; color: white; box-shadow: none;
-}
-#shell-launch.shortcut img { display: block; width: 32px; height: 32px; margin: 0 auto 4px; }
 #shell-launch:focus { outline: 1px dotted black; outline-offset: -4px; }
-#shell-launch.shortcut:focus span { background: navy; outline: 1px dotted white; }
+.close-hint {
+  position: fixed; z-index: 9999; bottom: 8px; left: 50%; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 32px); padding: 5px 8px; pointer-events: none;
+  background: #ffffe1; color: black; border: 1px solid black; font: 12px/1.5 SimSun, sans-serif;
+}
 #client {
   overflow: hidden;
   background: #800000;
@@ -875,40 +874,49 @@ globalThis.SevenBall = (() => {
         options.onFocus?.(focused);
       }
     }
-    function hide(kind) {
+    function minimize() {
       if (status !== 'open' || modal) return false;
       closeMenus();
       finishDrag();
       returnFocus = document.activeElement;
-      status = kind;
+      status = 'minimized';
       main.element.hidden = true;
       root.classList.remove('pan');
-      launch.className = kind === 'closed' ? 'shortcut' : 'task';
-      launch.title = (kind === 'closed' ? '重新打开' : '还原') + options.title;
+      launch.title = '还原' + options.title;
       launch.hidden = false;
       launch.focus({ preventScroll: true });
       syncFocus();
       options.onVisibility?.(true);
       return true;
     }
-    function minimize() { return hide('minimized'); }
+    let closeTimer;
     function close() {
       if (modal) return modal.close();
-      if (status !== 'open' || options.onClose?.() === false) return false;
-      return hide('closed');
+      if (status !== 'open') return false;
+      closeMenus();
+      finishDrag();
+      // 在用户操作内直接关页。浏览器拒绝时保留对局，不中断动画或遮挡结算对话框。
+      try { window.close(); } catch {}
+      clearTimeout(closeTimer);
+      closeTimer = setTimeout(() => {
+        if (window.closed || document.hidden || modal || status !== 'open') return;
+        if (document.querySelector('.close-hint')) return;
+        const hint = append(document.body, 'div', 'close-hint');
+        hint.setAttribute('role', 'status');
+        hint.textContent = '浏览器未允许自动关闭，请手动关闭此标签页。';
+        setTimeout(() => hint.remove(), 4500);
+      }, 200);
+      return true;
     }
     function reopen() {
       if (status === 'open') return;
-      const restart = status === 'closed';
       status = 'open';
       launch.hidden = true;
       main.element.hidden = false;
       deskActive = true;
-      if (restart) main.x = main.y = 0;
       fit();
-      if (!restart) returnFocus?.focus({ preventScroll: true });
+      returnFocus?.focus({ preventScroll: true });
       syncFocus();
-      if (restart) options.onReopen?.();
       options.onVisibility?.(false);
       refresh();
     }
@@ -1675,8 +1683,7 @@ function createPanels(shell, assets, records, save) {
     ranks: showRanks, about: () => showInfo(true), rules: () => showInfo(false),
     entry: showEntry, key,
     get locked() { return opened.has('Panel1') || opened.has('inputname'); },
-    get visible() { return opened.size > 0; },
-    reset() { display.replaceChildren(); opened.clear(); lastName = ''; shell.refresh(); }
+    get visible() { return opened.size > 0; }
   };
 }
 async function runSevenBall(assets) {
@@ -1762,9 +1769,7 @@ async function runSevenBall(assets) {
     onKey: keydown,
     onDing: ding,
     onFocus: active => { focused = active; if (active) requestTick(); },
-    onVisibility: hidden => { if (!hidden) requestTick(); },
-    onClose: () => { cancelMotion(); panels.reset(); },
-    onReopen: () => newGame(true)
+    onVisibility: hidden => { if (!hidden) requestTick(); }
   });
   const view = createView(shell.client, assets, art);
   panels = createPanels(shell, assets, () => records, save);
@@ -1784,10 +1789,10 @@ async function runSevenBall(assets) {
     board.setAttribute('aria-busy', 'false');
   }
 
-  function newGame(reopen) {
+  function newGame(initial) {
     cancelMotion();
     records = readRecords() || records;
-    if (reopen) game = new SevenBall.Game();
+    if (initial) game = new SevenBall.Game();
     else game.restart();
     cursor.hidden = true;
     cursorIndex = game.board.findIndex(Boolean);
