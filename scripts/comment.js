@@ -1,61 +1,53 @@
-var threadIdPipeline = [{
-    regex: /^\/articles\/(.+)$/,
-    callback: function (args) {
-        for (var i = 0; i < articleList.length; i++) {
-            if (articleList[i].fileName == args.match[1]) {
-                return articleList[i].id;
-            }
-        }
+// 非博文页在 content/comment-threads.json 登记。改路径时保留编号，不按展示顺序重新编号。
+var pageThreads = fetch("content/comment-threads.json").then(function (response) {
+    if (!response.ok) throw new Error("HTTP " + response.status);
+    return response.json();
+}).then(function (threads) {
+    if (!Array.isArray(threads)) throw new Error("评论索引格式错误");
+    return threads;
+}).catch(function (error) {
+    console.error("无法读取评论索引", error);
+    return [];
+});
+
+// 页面加载和通知链接 /articles/@编号 使用同一份映射。博文沿用原有的文章编号。
+async function findCommentThread(matches) {
+    for (var article of articleList) {
+        var thread = { id: article.id, path: pathArticles + "/" + article.fileName };
+        if (matches(thread)) return thread;
     }
-}, {
-    regex: /^\/about$/,
-    callback: function () {
-        return 1;
-    }
-}, {
-    regex: /^\/links$/,
-    callback: function () {
-        return 2;
-    }
-}];
+    return (await pageThreads).find(matches);
+}
 
 var dwComment = null;
 
 document.addEventListener("DOMContentLoaded", function () {
-    dwComment = new DwComment("https://comment.dwscdv3.com", document.getElementById("DwComment"));
+    var node = document.getElementById("DwComment");
+    if (typeof DwComment !== "function") {
+        node.textContent = "评论加载失败，请刷新重试";
+        return;
+    }
+    dwComment = new DwComment("https://comment.dwscdv3.com", node);
 });
 
-function renderComment() {
-    var url = getURLParts();
-    var threadId = 0;
-    waitForIndex(function () {
-        for (var i = 0; i < threadIdPipeline.length; i++) {
-            var rule = threadIdPipeline[i];
-            var match = url.path.match(rule.regex);
-            if (match != null) {
-                var args = {
-                    handled: true,
-                    match: match
-                };
-                threadId = rule.callback(args);
-                if (args.handled) {
-                    break;
-                }
-            }
-        }
-        dwComment.threadId = threadId;
-        dwComment.load(function (e) {
-            if (e.success && url.options.Comment) {
-                var focusComment = document.getElementById("comment-" + url.options.Comment);
-                if (focusComment) {
-                    focusComment.scrollIntoView({ behavior: "smooth" });
-                    focusComment.style.backgroundColor = "rgba(255, 191, 0, 0.3)";
-                }
-            }
-        });
+function renderComment(thread) {
+    // 同页切换章节只移动视口，不重建表单，以免丢掉草稿。
+    if (thread && dwComment.threadId === thread.id && dwComment.node.querySelector("form")) {
+        focusComment();
+        return;
+    }
+    dwComment.threadId = thread ? thread.id : 0;
+    dwComment.load(function (e) {
+        if (e.success) focusComment();
     });
 }
 
-function commentUnavailable() {
-
+function focusComment() {
+    var url = getURLParts();
+    if (!url.hash && !url.options.Comment) return;
+    var target = document.getElementById(url.hash || "comment-" + url.options.Comment);
+    if (!target || !document.getElementById("comment").contains(target)) return;
+    if (target.classList.contains("dwcomment-comment")) target.style.backgroundColor = "rgba(255, 191, 0, 0.3)";
+    // 等表单排版后再定位，避免长页面的滚动动画停在动态展开的正文中。
+    target.scrollIntoView({ block: target.id === "comment-header" ? "start" : "center" });
 }

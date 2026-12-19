@@ -3,6 +3,7 @@ function DwComment(host, node) {
 
     var $nickname, $mail, $link, $content, $remember, $cancelReply, $submit;
     var forwardTo = 0;
+    var generation = 0;
 
     self.host = host;
     self.node = node;
@@ -28,34 +29,36 @@ function DwComment(host, node) {
         console.log("DwComment: markdown-it detected, comments will be parsed.");
     }
 
+    // SPA 切页时丢弃上一页的回复对象，并忽略迟到的请求。
+    self.reset = function () {
+        generation++;
+        forwardTo = 0;
+        self.threadId = 0;
+        self.node.textContent = "";
+    };
+
     self.load = function (callback) {
+        var current = ++generation;
+        forwardTo = 0;
         if (!self.threadId) {
-            renderUnavailable();
-        } else {
-            self.threadId = parseInt(self.threadId);
-            if (!isNaN(self.threadId)) {
-                ajaxGet(host + "/Threads/" + self.threadId, function () {
-                    if (this.readyState == XMLHttpRequest.DONE) {
-                        if (this.status >= 200 &&
-                            this.status < 300) {
-                            console.log("Thread " + self.threadId);
-                            var comments = JSON.parse(this.responseText);
-                            renderDwComment.bind(self)(comments);
-                            if (typeof callback === "function") {
-                                callback({ success: true });
-                            }
-                        } else {
-                            if (typeof callback === "function") {
-                                callback({ success: false });
-                            }
-                        }
-                    }
-                });
-            }
+            renderInfo("评论在此页不可用");
+            return;
         }
+        renderInfo("正在加载评论…");
+        ajaxGet(host + "/Threads/" + self.threadId, function () {
+            if (this.readyState !== XMLHttpRequest.DONE || current !== generation) return;
+            var success = this.status >= 200 && this.status < 300 && Array.isArray(this.response);
+            if (success) {
+                renderDwComment(this.response);
+            } else {
+                renderInfo("评论加载失败，请刷新重试");
+            }
+            if (typeof callback === "function") callback({ success: success });
+        });
     };
 
     self.post = function (nickname, content, mail, link, forwardTo) {
+        var current = generation;
         if (!mail || !mail.trim()) {
             mail = undefined;
         }
@@ -70,7 +73,7 @@ function DwComment(host, node) {
         req.open("POST", host + "/Threads/" + self.threadId);
         req.setRequestHeader("Content-type", "application/json");
         req.onreadystatechange = function () {
-            if (this.readyState == XMLHttpRequest.DONE) {
+            if (this.readyState == XMLHttpRequest.DONE && current === generation) {
                 if (this.status == 200) {
                     // TODO: 发布成功提醒
                     self.clear();
@@ -116,7 +119,8 @@ function DwComment(host, node) {
         self.node.innerHTML = "";
         self.node.appendChild(createElement("form", {
             className: "dwcomment-form",
-            onsubmit: function () {
+            onsubmit: function (event) {
+                event.preventDefault();
                 self.post(
                     $nickname.value,
                     $content.value,
@@ -124,7 +128,6 @@ function DwComment(host, node) {
                     $link.value,
                     forwardTo
                 );
-                return false;
             },
             children: [
                 $nickname = createElement("input", {
@@ -262,11 +265,11 @@ function DwComment(host, node) {
         });
     }
 
-    function renderUnavailable() {
+    function renderInfo(message) {
         self.node.innerHTML = "";
         self.node.appendChild(createElement("div", {
             className: "dwcomment-info",
-            textContent: "评论在此页不可用"
+            textContent: message
         }));
     }
 
@@ -307,6 +310,7 @@ function DwComment(host, node) {
         var req = new XMLHttpRequest();
         req.onreadystatechange = callback;
         req.open("GET", url);
+        req.responseType = "json";
         req.send();
     }
 }

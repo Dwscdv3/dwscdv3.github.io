@@ -28,26 +28,10 @@ var routePipeline = [{
     }
 }, {
     regex: new RegExp("^" + pathArticles + "/@(\\d+)$"),
-    callback: function (args) {
-        var id = args.match[1];
-        switch (id) {
-            case "1":
-                args.redirect = pathHomePage;
-                break;
-            case "2":
-                args.redirect = "/links";
-                break;
-            default:
-                var article = articleList.find(function (article) {
-                    return article.id == id;
-                });
-                if (article) {
-                    args.redirect = pathArticles + "/" + article.fileName;
-                } else {
-                    args.redirect = path404;
-                }
-                break;
-        }
+    callback: async function (args) {
+        var id = Number(args.match[1]);
+        var thread = await findCommentThread(function (item) { return item.id === id; });
+        args.redirect = thread ? thread.path : path404;
     }
 }];
 
@@ -69,11 +53,17 @@ document.addEventListener("click", function (e) {
     location.replace(link.href);
 });
 
+var routeVersion = 0;
+var currentPath = null;
+
 function route() {
-    var path = getURLParts().path;
+    var version = ++routeVersion;
+    var path = getURLParts().path.replace(/\/+$/, "");
     var handled = false;
-    var redirected = false;
-    waitForIndex(function () {
+    waitForIndex(async function () {
+        if (version !== routeVersion) return;
+        if (window.dwComment && path !== currentPath) dwComment.reset();
+        currentPath = path;
         for (var i = 0; i < routePipeline.length; i++) {
             var rule = routePipeline[i];
             var match = path.match(rule.regex);
@@ -83,12 +73,13 @@ function route() {
                     match: match,
                     redirect: null
                 };
-                rule.callback(args);
+                await rule.callback(args);
+                if (version !== routeVersion) return;
                 if (args.handled) {
                     handled = true;
                     if (args.redirect) {
-                        redirected = true;
                         goTo(args.redirect, true, true);
+                        return;
                     }
                     break;
                 }
@@ -97,15 +88,23 @@ function route() {
         if (!handled) {
             if (path.startsWith("/")) {
                 $("#loading").classList.add("show");
-                ajaxGet("/content" + path.replace(/\/+$/, "") + ".md", renderMarkdown);
+                ajaxGet("/content" + path + ".md", async function () {
+                    if (this.readyState !== XMLHttpRequest.DONE || version !== routeVersion) return;
+                    renderMarkdown.call(this);
+                    if (!window.dwComment) return;
+                    // 正文会重置滚动位置，渲染后再定位通知链接里的评论。
+                    var thread = this.status >= 200 && this.status < 400
+                        ? await findCommentThread(function (item) { return item.path === path; })
+                        : null;
+                    if (version === routeVersion) renderComment(thread);
+                });
             } else {
                 goTo(path404);
+                return;
             }
         } else {
             $("#loading").classList.remove("show");
-        }
-        if (!redirected) {
-            renderComment();
+            if (window.dwComment) renderComment(null);
         }
 
         if (window.innerWidth < AltLayoutWidth) {
