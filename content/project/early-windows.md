@@ -23,7 +23,8 @@
 .win-entry p { margin: .65em 0 0; }
 .win-entry figure { margin: 0; }
 .win-entry img { display: block; height: auto; margin: auto; }
-.win-entry img + img { margin-top: .85em; }
+.win-entry:has(.player-shots) { grid-template-columns: minmax(0, 1fr) minmax(320px, 36%); }
+.win-entry .player-shots { display: flex; flex-wrap: wrap; justify-content: center; gap: .85em; }
 .win-entry .board { image-rendering: pixelated; }
 .win-entry .snake-screen { width: 100%; max-width: 515px; }
 .win-entry .mine-screen { width: 12em; }
@@ -31,8 +32,12 @@
 .win-notes { margin: 1.5em 0; }
 @media (max-width: 720px) {
     .win-entry { grid-template-columns: minmax(0, 1fr); padding: 1em; gap: 1em; }
-    .win-entry .player-shots { display: flex; flex-wrap: wrap; justify-content: center; gap: .75em; }
-    .win-entry .player-shots img { margin: auto; }
+}
+@media (max-width: 720px), (min-width: 980px) and (max-width: 1060px) {
+    .win-entry:has(.player-shots) { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 347px) {
+    .win-entry .player-shots { margin-inline: -1em; }
 }
 </style>
 
@@ -60,8 +65,12 @@
     <p>后期版保留了 7 月 21 日的 Release 构建和 9 月 8 日的 Debug 构建。播放设置里可以调节淡入淡出时间、播放速度和十段均衡器。</p>
   </div>
   <figure class="player-shots">
-    <img src="images/projects/early-windows/player.png" width="304" height="250" alt="后期 WinForms 版播放器的主窗口，右侧有四个彩色按钮">
-    <img src="images/projects/early-windows/equalizer.png" width="281" height="230" alt="播放设置，含淡入淡出、声道平衡、播放速度和十段均衡器">
+    <picture>
+      <source media="(max-width: 370px)" srcset="images/projects/early-windows/player-compact.png" width="272" height="300">
+      <source media="(max-width: 386px)" srcset="images/projects/early-windows/player.png" width="304" height="298">
+      <img src="images/projects/early-windows/player-large.png" width="320" height="304" alt="WinForms 版播放器载入 14 首测试曲目，正在播放《像素漫游》">
+    </picture>
+    <img src="images/projects/early-windows/equalizer.png" width="281" height="230" alt="播放设置中的十段均衡器，频率从 80 Hz 到 16 kHz">
   </figure>
 </div>
 

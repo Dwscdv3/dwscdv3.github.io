@@ -24,7 +24,10 @@
 .project-list .logo { max-width: 8em; }
 .project-list .gb-screen { max-width: 320px; image-rendering: pixelated; }
 .project-list .weather { max-height: 13em; object-fit: contain; }
-.project-list .player { max-width: 304px; }
+.project-list .player { width: auto; max-width: 100%; }
+@media (min-width: 661px) and (max-width: 1365px) {
+    .project-list:has(.player) th { width: 304px; }
+}
 .project-list .pixel-sample { max-width: 256px; image-rendering: pixelated; }
 .project-list .loop-shot { image-rendering: pixelated; }
 .project-list strong { font: 400 1.2em "Microsoft YaHei", sans-serif; }
@@ -67,6 +70,9 @@
     .project-list td, .project-list th { display: block; width: auto; }
     .project-list th { padding: 1em 1em 0; }
     .project-list td { border: none; }
+}
+@media (max-width: 335px) {
+    .project-list th:has(.player) { padding-inline: 0; }
 }
 </style>
 
@@ -139,7 +145,10 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><a href="#/project/early-windows#音乐播放器"><img class="player" loading="lazy" src="images/projects/early-windows/player.png" width="304" height="250" alt="Music Player 的播放列表和播放控件"></a></th>
+      <th scope="row"><a href="#/project/early-windows#音乐播放器"><picture>
+        <source media="(max-width: 367px)" srcset="images/projects/early-windows/player-compact.png" width="272" height="300">
+        <img class="player" loading="lazy" src="images/projects/early-windows/player.png" width="304" height="298" alt="Music Player 正在播放测试曲目《像素漫游》，当前进度 1 分 02 秒">
+      </picture></a></th>
       <td>
         <strong>音乐播放器</strong>
         <p>2014 年的 Music Player 留存了 WPF 和 WinForms 两套工程。后期的 WinForms 版支持播放列表、曲目标签、全局热键和十段均衡器。</p>
@@ -159,10 +168,11 @@
     <tr>
       <th scope="row"><a href="#/project/floating-point"><img loading="lazy" src="images/projects/floating-point/binary32.png" width="1568" height="522" alt="Windows 版浮点游乐场显示 6.5 的符号位、指数和小数部分"></a></th>
       <td>
-        <strong>单精度浮点数的 32 个开关</strong>
-        <p>输入一个数，或直接翻转某一位，观察数值怎样变化。以 6.5 为例，二进制尾数是 1.101，实际存进去的却只有小数点后的 101 和后面补齐的零。开头的 1 去哪了？</p>
+        <strong>同一个数，三种精度</strong>
+        <p>在网页上切换 16、32 和 64 位，翻转任意一位，看符号、指数和尾数怎样决定结果。试试连续加十次 0.1，哪一种会恰好得到 1？</p>
         <div class="actions">
           <a href="#/project/floating-point">在线翻位与图解</a>
+          <a href="#/project/floating-point#精度与舍入">精度与舍入</a>
           <a href="https://github.com/Dwscdv3/FloatingPointPlayground/releases/tag/v0.2.1" rel="noopener">Windows 版 v0.2.1 ↗</a>
         </div>
       </td>
