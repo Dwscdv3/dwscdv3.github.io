@@ -1,5 +1,6 @@
-# 项目
+# 项目<span class="ai-byline">本页文字由 AI 撰写</span>
 
+<link rel="stylesheet" href="styles/project-frames.css">
 <style>
 .project-list {
     display: table;
@@ -14,7 +15,16 @@
 .project-list th { width: 31%; padding-right: 0; }
 .project-list tr:nth-child(odd) th { background: rgba(127, 127, 127, .25); }
 .project-list img { display: block; width: 100%; height: auto; margin: auto; }
+.project-credit {
+    margin: .55em 0;
+    font: 400 clamp(15px, 1.25vw, 19px)/1.6 "Microsoft YaHei", sans-serif;
+    text-align: center;
+    text-wrap: balance;
+}
 .project-list .logo { max-width: 8em; }
+.project-list .gb-screen { max-width: 320px; image-rendering: pixelated; }
+.project-list .weather { max-height: 13em; object-fit: contain; }
+.project-list .player { max-width: 304px; }
 .project-list strong { font: 400 1.2em "Microsoft YaHei", sans-serif; }
 .project-list p { margin: .4em 0 .65em; text-wrap: pretty; }
 .project-list p span { white-space: nowrap; }
@@ -34,6 +44,14 @@
     justify-items: start;
 }
 .project-links a:first-child { justify-self: end; }
+.web-experiments {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .5em 1.6em;
+    margin: 1em 0 2em;
+    font-size: clamp(16px, 1.4vw, 21px);
+}
 .project-list .play {
     display: inline-block;
     padding: .24em .85em;
@@ -50,7 +68,71 @@
 }
 </style>
 
+## Game Boy 作品集
+
+<table class="project-list" aria-label="Game Boy 作品集">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="#/project/game-boy"><img class="gb-screen" src="images/projects/game-boy/gblinez.png" width="160" height="144" alt="gblinez，九行九列的棋盘上用不同花纹区分彩珠"></a></th>
+      <td>
+        <strong>从汇编游戏到 Rust 模拟器</strong>
+        <p>初代 Game Boy 只能显示四级灰度，棋盘游戏 gblinez 用七种花纹区分棋子。作品集还收录了贪吃蛇、影绘视频播放器 BadBoy 和实验性模拟器 gamecrab。</p>
+        <div class="actions">
+          <a href="#/project/game-boy">查看作品</a>
+          <a href="https://github.com/Dwscdv3/gblinez/releases/tag/v1.0" rel="noopener">gblinez ROM ↗</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## 生命游戏
+
+<table class="project-list" aria-label="Hercules 生命游戏">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="#/project/hercules"><span class="hercules-crt"><img src="images/projects/hercules/random100.png" width="720" height="348" alt="随机开局的第 100 代，按 4∶3 显示的琥珀色 Hercules 画面"></span></a></th>
+      <td>
+        <strong>Hercules 上的康威生命游戏</strong>
+        <p>这款 DOS 程序用 8086 汇编实现，在 240 × 174 的网格上演算细胞的生灭。程序占 1,166 字节，每份初始图案占 5,220 字节。</p>
+        <div class="actions">
+          <a href="#/project/hercules">对照不同世代</a>
+          <a href="https://github.com/Dwscdv3/GameOfLife-DOS-Hercules" rel="noopener">GitHub ↗</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## 早期 Windows 作品
+
+<table class="project-list" aria-label="早期 Windows 作品回顾">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="#/project/early-windows#猜数字"><img loading="lazy" src="images/projects/early-windows/snake.png" width="1030" height="640" alt="2014 年的贪吃蛇，彩色的 Snake 五个字母都是按钮"></a></th>
+      <td>
+        <strong>四个 Windows 小游戏</strong>
+        <p>2014 年 6 月至 2015 年 1 月的四款游戏，依次为猜数字、俄罗斯方块、贪吃蛇和扫雷。时间线对比了不同版本的源码，记录了俄罗斯方块何时加入计分，以及扫雷为何会把 75 秒显示成 15 秒。</p>
+        <div class="actions"><a href="#/project/early-windows#猜数字">小游戏时间线</a></div>
+      </td>
+    </tr>
+    <tr>
+      <th scope="row"><a href="#/project/early-windows#音乐播放器"><img class="player" loading="lazy" src="images/projects/early-windows/player.png" width="304" height="250" alt="Music Player 的播放列表和播放控件"></a></th>
+      <td>
+        <strong>音乐播放器</strong>
+        <p>2014 年的 Music Player 留存了 WPF 和 WinForms 两套工程。后期的 WinForms 版支持播放列表、曲目标签、全局热键和十段均衡器。</p>
+        <div class="actions">
+          <a href="#/project/early-windows#音乐播放器">版本沿革</a>
+          <a href="#/project/early-windows">旧作时间线 · 2014–2016</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ## 七色彩珠 · 网页重制版
+
+<p class="project-credit">2026.12 · Vibe Coding · 网页版代码由 AI 编写</p>
 
 <div class="project-links">
   <a href="#/project/sevenball">项目介绍</a>
@@ -60,7 +142,7 @@
 <table class="project-list" aria-label="七色彩珠 网页版本对比">
   <tbody>
     <tr>
-      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/classic.html" external data-replace><img src="images/projects/sevenball-classic.webp" width="774" height="644" alt="忠实复刻版，经典窗口、木纹棋盘和计分台"></a></th>
+      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/classic.html" external data-replace><img loading="lazy" src="images/projects/sevenball-classic.webp" width="774" height="644" alt="忠实复刻版，经典窗口、木纹棋盘和计分台"></a></th>
       <td>
         <strong>忠实复刻版</strong>
         <p>保留原版木纹棋盘、彩珠跳动动画、计分台和经典 Windows 菜单。</p>
@@ -71,7 +153,7 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/modern.html" external><img src="images/projects/sevenball-modern.webp" width="774" height="644" alt="现代重制版，七色彩珠、下一组预告和悔棋按钮"></a></th>
+      <th scope="row"><a href="https://dwscdv3.com/play/sevenball/modern.html" external><img loading="lazy" src="images/projects/sevenball-modern.webp" width="774" height="644" alt="现代重制版，七色彩珠、下一组预告和悔棋按钮"></a></th>
       <td>
         <strong>现代重制版</strong>
         <p>点选或拖动彩珠，横竖斜五连消除。支持路径预览、悔棋和自动续局。</p>
@@ -86,6 +168,8 @@
 
 ## 连连看3 · 网页重制版
 
+<p class="project-credit">2026.12 · Vibe Coding · 网页版代码由 AI 编写</p>
+
 <div class="project-links">
   <a href="#/project/llk3">项目介绍</a>
   <a href="https://github.com/Dwscdv3/llk3-web" rel="noopener">GitHub ↗</a>
@@ -94,7 +178,7 @@
 <table class="project-list" aria-label="连连看3 网页版本对比">
   <tbody>
     <tr>
-      <th scope="row"><a href="https://dwscdv3.com/play/llk3/classic.html" external><img src="images/projects/llk3-classic.webp" width="774" height="644" alt="忠实复刻版，Windows 窗口和简单难度棋盘"></a></th>
+      <th scope="row"><a href="https://dwscdv3.com/play/llk3/classic.html" external><img loading="lazy" src="images/projects/llk3-classic.webp" width="774" height="644" alt="忠实复刻版，Windows 窗口和简单难度棋盘"></a></th>
       <td>
         <strong>忠实复刻版</strong>
         <p>画面追求像素级还原，复现原版 Windows 窗口和菜单栏的操作体验。</p>
@@ -105,7 +189,7 @@
       </td>
     </tr>
     <tr>
-      <th scope="row"><a href="https://dwscdv3.com/play/llk3/modern.html" external><img src="images/projects/llk3-modern.webp" width="774" height="644" alt="现代重制版，普通难度棋盘和触屏操作栏"></a></th>
+      <th scope="row"><a href="https://dwscdv3.com/play/llk3/modern.html" external><img loading="lazy" src="images/projects/llk3-modern.webp" width="774" height="644" alt="现代重制版，普通难度棋盘和触屏操作栏"></a></th>
       <td>
         <strong>现代重制版</strong>
         <p>支持鼠标和触屏，棋盘适配横竖屏。计时挑战和休闲模式独立排行。</p>
@@ -119,6 +203,8 @@
 </table>
 
 ## 色廊
+
+<p class="project-credit">2026.11 · Vibe Coding · 代码由 AI 编写</p>
 
 <div class="project-links">
   <a href="https://github.com/Dwscdv3/pixiv-PERView#第一次运行" rel="noopener">安装说明 ↗</a>
@@ -137,3 +223,32 @@
     </tr>
   </tbody>
 </table>
+
+## 微天气
+
+<p class="project-credit">2026.10 · Vibe Coding · 代码由 AI 编写</p>
+
+<table class="project-list" aria-label="微天气">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="images/projects/miniweather.png" external target="_blank" rel="noopener"><img class="weather" loading="lazy" src="images/projects/miniweather.png" width="462" height="726" alt="放大查看微天气的城市标签、逐小时温度曲线和七天预报"></a></th>
+      <td>
+        <strong>Windows 桌面天气预报</strong>
+        <p>同一窗口显示天气实况、未来 24 小时的气温和降水量，以及七天预报。界面使用 Win32 和 GDI 绘制。</p>
+        <small>默认使用 Open-Meteo，无需密钥。也可以配置和风天气。</small>
+        <div class="actions">
+          <a href="images/projects/miniweather.png" external target="_blank" rel="noopener">查看原图</a>
+          <a href="https://github.com/Dwscdv3/miniweather-win32#构建" rel="noopener">源码与构建说明 ↗</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## 网页实验
+
+<div class="web-experiments">
+  <a href="https://www2.dwscdv3.com/WebWTF/startrail/" external target="_blank" rel="noopener">星轨 ↗</a>
+  <a href="https://www2.dwscdv3.com/WebWTF/GenderField/" external target="_blank" rel="noopener">无序选择器 ↗</a>
+  <a href="https://www2.dwscdv3.com/Text2Image/" external target="_blank" rel="noopener">文字排版预览 ↗</a>
+</div>

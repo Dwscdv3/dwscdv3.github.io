@@ -2,7 +2,7 @@ var TitleNavigation = (function () {
 
     var panel = null;
     var tags = ["h1", "h2", "h3", "h4", "h5", "h6"];
-    var excludes = ["date"];
+    var excludes = "date, .ai-byline";
 
     document.addEventListener("DOMContentLoaded", function () {
         panel = $("#titlePanel");
@@ -44,7 +44,7 @@ var TitleNavigation = (function () {
         }
         a.innerHTML = header.innerHTML;
         Array.from(a.children).forEach(function (element) {
-            if (excludes.indexOf(element.tagName.toLowerCase()) >= 0) {
+            if (element.matches(excludes)) {
                 a.removeChild(element);
             }
         });

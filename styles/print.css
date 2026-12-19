@@ -43,7 +43,8 @@ article h1 {
     text-align: center;
 }
 
-article h1 date {
+article h1 date,
+article h1 .ai-byline {
     display: block;
 }
 

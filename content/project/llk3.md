@@ -1,6 +1,8 @@
-# 连连看3 · 网页重制版
+# 连连看3 · 网页重制版<span class="ai-byline">本页文字由 AI 撰写</span>
 
-《连连看3》是用 Visual Basic 6 开发的 Windows 游戏。本项目对照原程序和实际运行结果，用 JavaScript 重新实现了发牌、寻路、计分和消除后的牌面移动规则。两个网页版本均支持单人游戏，共有三种难度、11 个关卡。
+《连连看3》是用 Visual Basic 6 开发的 Windows 游戏。两个网页版本均于 2026 年 12 月采用 Vibe Coding 方式开发，网页版的 JavaScript 代码由 AI 编写。
+
+网页版对照原程序和实际运行结果，重新实现了发牌、寻路、计分和消除后的牌面移动规则。两个版本均支持单人游戏，共有三种难度、11 个关卡。
 
 - 现代重制版　<a href="https://dwscdv3.com/play/llk3/modern.html" external>标准版</a> · <a href="https://dwscdv3.com/play/llk3/modern.min.html" external>最小化版（有损压缩）</a>
 - 忠实复刻版　<a href="https://dwscdv3.com/play/llk3/classic.html" external>标准版</a> · <a href="https://dwscdv3.com/play/llk3/classic.min.html" external>最小化版（有损压缩）</a>

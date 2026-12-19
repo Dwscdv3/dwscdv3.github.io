@@ -1,0 +1,144 @@
+/* 作品页的截图对照。单选按钮保留键盘操作，选中的画面排在所有标签下方。 */
+.frame-picker {
+    display: flex;
+    position: relative;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: .6em;
+    max-width: 720px;
+    min-width: 0;
+    margin: 1.25em auto;
+    padding: .85em;
+    border: 1px solid rgba(255, 255, 255, .35);
+    background: rgba(0, 0, 0, .45);
+    font-size: clamp(16px, 1.4vw, 21px);
+    text-align: center;
+}
+.frame-picker legend {
+    padding: 0 .6em;
+    font-family: "Microsoft YaHei", sans-serif;
+}
+.frame-picker input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
+}
+.frame-picker label {
+    padding: .25em .7em;
+    border: 1px solid rgba(219, 214, 255, .65);
+    border-radius: .3em;
+    cursor: pointer;
+    user-select: none;
+}
+.frame-picker label:hover { background: rgba(191, 191, 255, .2); }
+.frame-picker input:checked + label {
+    color: #211934;
+    background: #e0d9ff;
+    text-shadow: none;
+}
+.frame-picker input:focus-visible + label {
+    outline: 2px solid white;
+    outline-offset: 3px;
+}
+.frame-picker figure {
+    display: none;
+    order: 1;
+    flex-basis: 100%;
+    min-width: 0;
+    margin: .25em 0 0;
+}
+.frame-picker input:checked + label + figure { display: block; }
+.frame-picker img { display: block; width: 100%; height: auto; margin: auto; }
+.frame-picker figcaption { margin-top: .4em; }
+
+/* Hercules 的 720 × 348 个非方形像素占满 4∶3 的显示区域。 */
+.hercules-crt {
+    --phosphor: #ffb553;
+    display: block;
+    position: relative;
+    isolation: isolate;
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border-radius: 4% / 5%;
+    background: #0d0d0d;
+    box-shadow: 0 0 0 2px #080808, 0 0 0 3px #ffffff26, 0 .2em .5em #0006;
+}
+.project-list .hercules-crt > img,
+.frame-picker .hercules-crt > img {
+    display: block;
+    position: absolute;
+    inset: 1.5%;
+    width: 97%;
+    height: 97%;
+    object-fit: fill;
+    mix-blend-mode: screen;
+    filter: brightness(1.15) contrast(1.25);
+}
+.hercules-crt::before,
+.hercules-crt::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+.hercules-crt::before {
+    z-index: 1;
+    background:
+        radial-gradient(ellipse at 50% 46%, transparent 50%, #0003 77%, #0008),
+        linear-gradient(transparent 20%, #0005 90%, transparent) 0 0 / 100% 3px,
+        var(--phosphor);
+    mix-blend-mode: multiply;
+}
+/* 在发光的点周围叠加一层柔光，保留原始像素数据。 */
+.hercules-crt::after {
+    z-index: 2;
+    -webkit-backdrop-filter: blur(1.8px) brightness(1.65);
+    backdrop-filter: blur(1.8px) brightness(1.65);
+    mix-blend-mode: screen;
+    opacity: .32;
+    background: radial-gradient(ellipse at 35% 0%, #ffffff0d, transparent 60%);
+}
+.hercules-display {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: .3em 1em;
+    font-size: clamp(16px, 1.4vw, 21px);
+}
+.hercules-display label {
+    display: inline-flex;
+    gap: .45em;
+    align-items: center;
+    padding: .25em .6em;
+    border-radius: .3em;
+    background: rgba(0, 0, 0, .5);
+    cursor: pointer;
+}
+.hercules-display input {
+    width: 1em;
+    height: 1em;
+    margin: 0;
+    accent-color: #ffb553;
+    cursor: pointer;
+}
+.hercules-display input[value="green"] { accent-color: #70ff90; }
+.hercules-display input:focus-visible { outline: 2px solid white; outline-offset: 2px; }
+.hercules-display:has([value="green"]:checked) ~ .frame-picker .hercules-crt {
+    --phosphor: #70ff90;
+}
+@supports not selector(:has(*)) {
+    .hercules-display { display: none; }
+}
+@media (min-resolution: 2dppx) {
+    .hercules-crt::before { background-size: auto, 100% 1.5px, auto; }
+}
+@media (max-width: 480px) {
+    .frame-picker { gap: .5em; padding: .65em .4em; }
+    .frame-picker label { padding: .35em .5em; }
+}
+@media (max-width: 380px) {
+    .frame-picker input[name="life-random"] + label { flex: 1 0 36%; }
+}

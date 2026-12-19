@@ -1,6 +1,8 @@
-# 七色彩珠 · 网页重制版
+# 七色彩珠 · 网页重制版<span class="ai-byline">本页文字由 AI 撰写</span>
 
-《七色彩珠》是杨春林制作的 Windows 小游戏。它的玩法可以追溯到 Gamos 在 1992 年推出的《Color Lines》。Ivan Golubev 在 1998 年制作的 Windows 版名为 [Color Linez](https://www.mobygames.com/game/68104/color-linez/)。这次移植以《七色彩珠》V1.0 为参照。
+《七色彩珠》是杨春林制作的 Windows 小游戏。它的玩法可以追溯到 Gamos 在 1992 年推出的《Color Lines》。Ivan Golubev 在 1998 年制作的 Windows 版名为 [Color Linez](https://www.mobygames.com/game/68104/color-linez/)。
+
+两个网页版本以《七色彩珠》V1.0 为参照，均于 2026 年 12 月采用 Vibe Coding 方式开发，网页实现代码由 AI 编写。
 
 - 现代重制版　<a href="https://dwscdv3.com/play/sevenball/modern.html" external>标准版</a> · <a href="https://dwscdv3.com/play/sevenball/modern.min.html" external>最小化版</a>
 - 忠实复刻版　<a href="https://dwscdv3.com/play/sevenball/classic.html" external data-replace>标准版</a> · <a href="https://dwscdv3.com/play/sevenball/classic.min.html" external data-replace>最小化版</a>
@@ -8,6 +10,8 @@
 两个版本都是单文件网页，保存后可以离线游玩。最小化版采用无损压缩，需要浏览器支持 DecompressionStream。两版各自保存成绩，记录仅保留在当前浏览器和设备上。
 
 [GitHub 源码](https://github.com/Dwscdv3/sevenball-web)
+
+另一款采用相同玩法的游戏是 [Game Boy 版 Color Lines](#/project/game-boy#gblinez)。它在四级灰度的屏幕上用花纹区分七种球。
 
 ## 游戏规则
 

@@ -160,16 +160,29 @@ button::before {
     color: rgba(223, 223, 255, 0.8);
     text-shadow: 1px 1px 2px black;
 }
-date {
+date,
+.ai-byline {
     display: inline-block;
     opacity: 0.6;
 }
-h1>date {
+h1>date,
+h1>.ai-byline {
     margin-left: 0.2em;
     font-size: 50%;
 }
+article>h1:has(>.ai-byline) {
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+}
 date::before {
     content: "schedule";
+}
+.ai-byline::before {
+    content: "edit";
+    content: "edit" / "";
+}
+date::before,
+.ai-byline::before {
     vertical-align: middle;
     font-size: 120%;
     margin-right: 0.2em;
@@ -724,7 +737,8 @@ main.expand {
             max-width: 100%;
             overflow: auto;
         }
-        h1 date {
+        h1 date,
+        h1 .ai-byline {
             display: block;
             margin-top: 0.5em;
         }
