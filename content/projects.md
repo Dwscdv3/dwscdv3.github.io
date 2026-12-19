@@ -25,6 +25,8 @@
 .project-list .gb-screen { max-width: 320px; image-rendering: pixelated; }
 .project-list .weather { max-height: 13em; object-fit: contain; }
 .project-list .player { max-width: 304px; }
+.project-list .pixel-sample { max-width: 256px; image-rendering: pixelated; }
+.project-list .loop-shot { image-rendering: pixelated; }
 .project-list strong { font: 400 1.2em "Microsoft YaHei", sans-serif; }
 .project-list p { margin: .4em 0 .65em; text-wrap: pretty; }
 .project-list p span { white-space: nowrap; }
@@ -104,6 +106,26 @@
   </tbody>
 </table>
 
+## WindowsLoop
+
+<p class="project-credit">2026.11 · Vibe Coding · 代码由 AI 编写，关卡由 Dwscdv3 设计</p>
+
+<table class="project-list" aria-label="WindowsLoop">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="#/project/windowsloop"><img class="loop-shot" src="images/projects/windowsloop/boxes-0.png" width="600" height="400" alt="箱子 2，角色、压力板和木箱在同一座平台上，右边是宝石"></a></th>
+      <td>
+        <strong>拖动桌面窗口，把两段路接起来</strong>
+        <p>每个窗口里都有一块独立的地图。把两个窗口的边缘贴在一起，角色就能走过接缝。这个 Windows 版本改编自 SardineFish 的同名游戏，还带有关卡和图块编辑器。</p>
+        <div class="actions">
+          <a href="#/project/windowsloop">窗口拼接与操作说明</a>
+          <a href="https://github.com/Dwscdv3/WindowsLoop-Remake" rel="noopener">GitHub ↗</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
 ## 早期 Windows 作品
 
 <table class="project-list" aria-label="早期 Windows 作品回顾">
@@ -124,6 +146,68 @@
         <div class="actions">
           <a href="#/project/early-windows#音乐播放器">版本沿革</a>
           <a href="#/project/early-windows">旧作时间线 · 2014–2016</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## 浮点游乐场
+
+<table class="project-list" aria-label="浮点游乐场">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="#/project/floating-point"><img loading="lazy" src="images/projects/floating-point/binary32.png" width="1568" height="522" alt="Windows 版浮点游乐场显示 6.5 的符号位、指数和小数部分"></a></th>
+      <td>
+        <strong>单精度浮点数的 32 个开关</strong>
+        <p>输入一个数，或直接翻转某一位，观察数值怎样变化。以 6.5 为例，二进制尾数是 1.101，实际存进去的却只有小数点后的 101 和后面补齐的零。开头的 1 去哪了？</p>
+        <div class="actions">
+          <a href="#/project/floating-point">在线翻位与图解</a>
+          <a href="https://github.com/Dwscdv3/FloatingPointPlayground/releases/tag/v0.2.1" rel="noopener">Windows 版 v0.2.1 ↗</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## BitmapCode
+
+<table class="project-list" aria-label="BitmapCode">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="images/projects/bitmap-code/Hue4.bmp" external download><img class="pixel-sample" loading="lazy" src="images/projects/bitmap-code/Hue4.bmp" width="16" height="10" alt="用 Hue4 编码的 16 × 10 位图，点击下载原始 BMP"></a></th>
+      <td>
+        <strong>把文字和文件存进像素</strong>
+        <p>「像素排成一行，文字藏在其中。」这句话用 UTF-8 编码占 42 字节。图中最上方的四行记录编码类型和数据长度，从第五行开始，每个彩色像素存 4 位数据。</p>
+        <p>下面四张原始 BMP 都能解码出同一句话。缩放或转成 JPEG 可能破坏数据。</p>
+        <div class="actions">
+          <a href="images/projects/bitmap-code/Monochrome.bmp" external download>黑白 BMP</a>
+          <a href="images/projects/bitmap-code/Hue2.bmp" external download>Hue2</a>
+          <a href="images/projects/bitmap-code/Hue4.bmp" external download>Hue4</a>
+          <a href="images/projects/bitmap-code/RGB24.bmp" external download>RGB24</a>
+          <a href="https://github.com/Dwscdv3/BitmapCode" rel="noopener">源码与图形界面 ↗</a>
+        </div>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+## CM 2D
+
+<table class="project-list" aria-label="CustomMap2D">
+  <tbody>
+    <tr>
+      <th scope="row"><a href="images/projects/cm2d/-1000.png" external download><img class="pixel-sample" loading="lazy" src="images/projects/cm2d/-1000.png" width="256" height="128" alt="用 1.16 色表绘制的 Julia 集分形，宽度正好占两张地图"></a></th>
+      <td>
+        <strong>CustomMap2D · Minecraft 地图画生成器</strong>
+        <p>把图片处理成指定色表，宽高都取 128 的整数倍，再用负整数命名。示例图 -1000.png 宽 256、高 128，转换后左半张是 map_-1000.dat，右半张是 map_-1001.dat。</p>
+        <p>v1.1 面向 Minecraft 1.16，v1.0 面向 1.12。示例使用 1.16 的 Full 色表。</p>
+        <div class="actions">
+          <a href="images/projects/cm2d/-1000.png" external download>下载示例 PNG</a>
+          <a href="https://github.com/Dwscdv3/CustomMap2D/releases/tag/v1.1" rel="noopener">v1.1 ↗</a>
+          <a href="https://github.com/Dwscdv3/CustomMap2D/releases/tag/v1.0" rel="noopener">v1.0 ↗</a>
+          <a href="https://github.com/Dwscdv3/CustomMap2D#how-to-use" rel="noopener">使用说明 ↗</a>
+          <a href="https://github.com/Dwscdv3/CustomMap2D/tree/master/extra" rel="noopener">色表 ↗</a>
         </div>
       </td>
     </tr>
